@@ -9,12 +9,8 @@ Rails.application.routes.draw do
   # root "posts#index"
   namespace :api do
     namespace :v1 do
-      resources :posts, only: [:index, :create] do
-        member do
-          post 'update_post_reaction'
-        end
-      end
-      resources :comments, only: [:create]
+      resources :user, only: [:create]
+      resources :standard, only: [:create]
     end
   end
 end

@@ -10,93 +10,58 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_08_172116) do
+ActiveRecord::Schema[7.2].define(version: 2025_10_12_160602) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
-  create_table "attachments", force: :cascade do |t|
-    t.string "url"
-    t.string "attachmentable_type"
-    t.bigint "attachmentable_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["attachmentable_type", "attachmentable_id"], name: "index_attachments_on_attachmentable"
-  end
-
-  create_table "comments", force: :cascade do |t|
-    t.bigint "task_id"
-    t.bigint "user_id"
-    t.bigint "description_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["description_id"], name: "index_comments_on_description_id"
-    t.index ["task_id"], name: "index_comments_on_task_id"
-    t.index ["user_id"], name: "index_comments_on_user_id"
-  end
-
-  create_table "organisation_users", force: :cascade do |t|
-    t.bigint "user_id"
-    t.bigint "organisation_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["organisation_id"], name: "index_organisation_users_on_organisation_id"
-    t.index ["user_id"], name: "index_organisation_users_on_user_id"
-  end
-
-  create_table "organisations", force: :cascade do |t|
+  create_table "sections", force: :cascade do |t|
     t.string "name"
-    t.text "description"
+    t.bigint "standard_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["standard_id"], name: "index_sections_on_standard_id"
   end
 
-  create_table "project_users", force: :cascade do |t|
-    t.bigint "user_id"
-    t.bigint "project_id"
-    t.integer "project_role"
+  create_table "standard_subjects", force: :cascade do |t|
+    t.bigint "subject_id"
+    t.bigint "standard_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["project_id"], name: "index_project_users_on_project_id"
-    t.index ["user_id"], name: "index_project_users_on_user_id"
+    t.index ["standard_id"], name: "index_standard_subjects_on_standard_id"
+    t.index ["subject_id"], name: "index_standard_subjects_on_subject_id"
   end
 
-  create_table "projects", force: :cascade do |t|
+  create_table "standards", force: :cascade do |t|
     t.string "name"
-    t.bigint "organisation_id"
-    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "subject_users", force: :cascade do |t|
+    t.bigint "subject_id"
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["organisation_id"], name: "index_projects_on_organisation_id"
-    t.index ["user_id"], name: "index_projects_on_user_id"
+    t.index ["subject_id"], name: "index_subject_users_on_subject_id"
+    t.index ["user_id"], name: "index_subject_users_on_user_id"
   end
 
-  create_table "task_users", force: :cascade do |t|
-    t.bigint "user_id"
-    t.bigint "task_id"
-    t.integer "task_role"
+  create_table "subjects", force: :cascade do |t|
+    t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["task_id"], name: "index_task_users_on_task_id"
-    t.index ["user_id"], name: "index_task_users_on_user_id"
-  end
-
-  create_table "tasks", force: :cascade do |t|
-    t.bigint "project_id"
-    t.text "title"
-    t.text "description"
-    t.integer "status"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["project_id"], name: "index_tasks_on_project_id"
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "name"
-    t.string "email"
-    t.string "phone_number"
-    t.integer "status"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email", null: false
+    t.string "phone_number", null: false
+    t.string "country_code", default: "+91"
+    t.string "type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["phone_number"], name: "index_users_on_phone_number", unique: true
   end
 end
