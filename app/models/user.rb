@@ -1,7 +1,7 @@
 class User < ApplicationRecord
-    has_many :projects, dependent: :destroy
-    has_many :project_users, dependent: :destroy
-    has_many :task_users, dependent: :destroy
-    has_many :organisation_users, dependent: :destroy
-    # enum :role, {Admin: 0, Employee: 1, Manager: 2}
+    validates :email, presence: true, uniqueness: { case_sensitive: false },
+                  format: { with: URI::MailTo::EMAIL_REGEXP }
+    validates :phone_number, presence: true, uniqueness: true
+    has_many :subject_users
+    has_many :subjects, through: :subject_users
 end
